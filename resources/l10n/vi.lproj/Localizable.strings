@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Bạn không điền email nên sẽ không nhận được phản hồi.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Hiển thị số màn hình";
+"Mouse action" = "Hành động chuột";
+"Activate windows on mouse click" = "Kích hoạt cửa sổ khi nhấp chuột";
+"Disable mouse interaction" = "Vô hiệu hóa tương tác chuột";

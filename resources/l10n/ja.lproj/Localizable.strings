@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "ご自身のEmailを入力しなかったため、回答を受信できません。";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "スクリーン番号を表示";
+"Mouse action" = "マウス操作";
+"Activate windows on mouse click" = "マウスクリックでウィンドウをアクティブ化";
+"Disable mouse interaction" = "マウス操作を無効化";

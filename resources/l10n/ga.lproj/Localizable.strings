@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Níor scríobh tú do ríomhphost, mar sin ní féidir leat freagra ar bith a fháil.";
 "You may need to disable some conflicting system gestures" = "Seans go mbeidh ort roinnt gothaí córais contrártha a dhíchumasú";
 "Show screen numbers" = "Taispeáin uimhreacha scáileáin";
+"Mouse action" = "Gníomh an luchóg";
+"Activate windows on mouse click" = "Gníomhachtaigh fuinneoga ar chliceáil an luchóige";
+"Disable mouse interaction" = "Díchumasaigh idirghníomhú luchóige";

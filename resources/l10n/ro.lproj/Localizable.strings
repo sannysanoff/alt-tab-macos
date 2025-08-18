@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Nu ai scris adresa ta de email, nu poți primi niciun răspuns.";
 "You may need to disable some conflicting system gestures" = "S-ar putea să fie necesar să dezactivezi unele gesturi sistem care intră în conflict";
 "Show screen numbers" = "Afișează numerele ecranelor";
+"Mouse action" = "Acțiunea mouse-ului";
+"Activate windows on mouse click" = "Activează ferestrele la clicul mouse-ului";
+"Disable mouse interaction" = "Dezactivează interacțiunea cu mouse-ul";

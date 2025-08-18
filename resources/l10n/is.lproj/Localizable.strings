@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Þú gafst ekki upp netfang, því færðu ekki svar.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Sýna skjánúmer";
+"Mouse action" = "Músaraðgerð";
+"Activate windows on mouse click" = "Virkja glugga með músarsmell";
+"Disable mouse interaction" = "Slökkva á músarsamskiptum";

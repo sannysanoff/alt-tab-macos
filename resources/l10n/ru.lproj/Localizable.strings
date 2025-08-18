@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Вы не написали свою электронную почту, поэтому не можете получить ответ.";
 "You may need to disable some conflicting system gestures" = "Вероятно, вам придётся отключить некоторые конфликтующие системные жесты.";
 "Show screen numbers" = "Показывать номера экранов";
+"Mouse action" = "Действие мыши";
+"Activate windows on mouse click" = "Активация окон по клику мыши";
+"Disable mouse interaction" = "Отключить взаимодействие с мышью";

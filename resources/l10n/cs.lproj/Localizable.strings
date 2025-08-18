@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Nezadali jste svůj e-mail, proto nemůžete obdržet žádnou odpověď.";
 "You may need to disable some conflicting system gestures" = "Možná bude potřeba zakázat některá konfliktní systémová gesta";
 "Show screen numbers" = "Zobrazit čísla obrazovek";
+"Mouse action" = "Akce myší";
+"Activate windows on mouse click" = "Aktivovat okna kliknutím myši";
+"Disable mouse interaction" = "Zakázat interakci myši";

@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "لم تكتب بريدك؛ فلذلك لن تحصل على رد.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "إظهار أرقام الشاشة";
+"Mouse action" = "إجراء الماوس";
+"Activate windows on mouse click" = "تنشيط النوافذ عند النقر بالماوس";
+"Disable mouse interaction" = "تعطيل تفاعل الماوس";

@@ -248,3 +248,6 @@
 "You didn’t write your email, thus can’t receive any response." = "आपने अपना ईमेल नहीं लिखा, इसलिए कोई जवाब नहीं मिल सकता ।";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "स्क्रीन नंबर दिखाएं";
+"Mouse action" = "माउस क्रिया";
+"Activate windows on mouse click" = "माउस क्लिक पर विंडोज़ सक्रिय करें";
+"Disable mouse interaction" = "माउस इंटरैक्शन अक्षम करें";

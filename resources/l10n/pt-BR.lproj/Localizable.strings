@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Você não informou seu e-mail, portanto não poderá receber uma resposta.";
 "You may need to disable some conflicting system gestures" = "Você pode ter que desativar alguns gestos do sistema conflitantes";
 "Show screen numbers" = "Mostrar números das telas";
+"Mouse action" = "Ação do mouse";
+"Activate windows on mouse click" = "Ativar janelas ao clicar com o mouse";
+"Disable mouse interaction" = "Desativar interação com o mouse";

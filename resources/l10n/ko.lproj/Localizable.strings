@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "이메일을 적지 않으면 답변을 받을 수 없습니다.";
 "You may need to disable some conflicting system gestures" = "충돌하는 시스템 제스처를 비활성화하세요";
 "Show screen numbers" = "화면 번호 표시";
+"Mouse action" = "마우스 동작";
+"Activate windows on mouse click" = "마우스 클릭으로 창 활성화";
+"Disable mouse interaction" = "마우스 상호작용 비활성화";

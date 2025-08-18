@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Je hebt geen e-mail ingevoerd en kunt dus geen reactie ontvangen.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Toon schermnummers";
+"Mouse action" = "Muisactie";
+"Activate windows on mouse click" = "Activeer vensters bij muisklik";
+"Disable mouse interaction" = "Muisinteractie uitschakelen";

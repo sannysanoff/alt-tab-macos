@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Nezadali ste svoj e-mail, takže nemôžete dostávať žiadne odpovede.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Zobraziť čísla obrazoviek";
+"Mouse action" = "Akcia myši";
+"Activate windows on mouse click" = "Aktivovať okná kliknutím myši";
+"Disable mouse interaction" = "Zakázať interakciu myši";

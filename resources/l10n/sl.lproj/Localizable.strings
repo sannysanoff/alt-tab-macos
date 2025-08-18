@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Niste napisali svojega e -poštnega sporočila, zato ne morete prejeti nobenega odgovora.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Prikaži številke zaslonov";
+"Mouse action" = "Dejanje miške";
+"Activate windows on mouse click" = "Aktiviraj okna s klikom miške";
+"Disable mouse interaction" = "Onemogoči interakcijo z miško";

@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Et antanut sähköpostiosoitettasi, joten emme voi lähettää sinulle vastausta.";
 "You may need to disable some conflicting system gestures" = "Saatat joutua poistamaan käytöstä ristiriitaisia järjestelmäeleitä";
 "Show screen numbers" = "Näytä näyttöjen numerot";
+"Mouse action" = "Hiiritoiminto";
+"Activate windows on mouse click" = "Aktivoi ikkunat hiirellä napsauttamalla";
+"Disable mouse interaction" = "Poista hiirivuorovaikutus käytöstä";

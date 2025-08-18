@@ -251,3 +251,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Du skrev ikke din e-mail og derfor kan du ikke få svar.";
 "You may need to disable some conflicting system gestures" = "Du skal muligvis deaktivere nogle systembevægelser, der er i konflikt";
 "Show screen numbers" = "Vis skærmnumre";
+"Mouse action" = "Musehandling";
+"Activate windows on mouse click" = "Aktivér vinduer ved museklik";
+"Disable mouse interaction" = "Deaktiver museinteraktion";

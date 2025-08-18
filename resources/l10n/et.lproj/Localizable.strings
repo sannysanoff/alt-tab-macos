@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Te ei kirjutanud oma e -posti, seega ei saa te vastust.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Kuva ekraaninumbrid";
+"Mouse action" = "Hiire tegevus";
+"Activate windows on mouse click" = "Aktiveeri aknad hiireklõpsuga";
+"Disable mouse interaction" = "Keela hiire interaktsioon";

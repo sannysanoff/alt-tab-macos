@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "Anda tidak menulis email Anda, sehingga tidak dapat menerima tanggapan apa pun.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "Tampilkan nomor layar";
+"Mouse action" = "Tindakan mouse";
+"Activate windows on mouse click" = "Aktifkan jendela saat klik mouse";
+"Disable mouse interaction" = "Nonaktifkan interaksi mouse";

@@ -247,3 +247,6 @@
 "You didn’t write your email, thus can’t receive any response." = "உங்கள் மின்னஞ்சலை நீங்கள் எழுதவில்லை, இதனால் எந்த பதிலும் பெற முடியாது.";
 "You may need to disable some conflicting system gestures" = "You may need to disable some conflicting system gestures";
 "Show screen numbers" = "திரை எண்களைக் காட்டு";
+"Mouse action" = "சுட்டி செயல்";
+"Activate windows on mouse click" = "சுட்டி கிளிக் செய்யும் போது சாளரங்களை செயல்படுத்தவும்";
+"Disable mouse interaction" = "சுட்டி ஊடாக்கத்தை முடக்கவும்";
