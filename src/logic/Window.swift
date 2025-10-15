@@ -25,6 +25,7 @@ class Window {
     var axObserver: AXObserver?
     var rowIndex: Int?
     var displayNumber: Int = 0 // Display number (1, 2, 3, etc.)
+    var debugId: String { "(wid:\(cgWindowId.map { String(describing: $0) } ?? "nil")) \(title ?? "nil")) \(application.debugId)" }
 
     static let notifications = [
         kAXUIElementDestroyedNotification,
@@ -48,9 +49,13 @@ class Window {
         Window.globalCreationCounter += 1
         creationOrder = Window.globalCreationCounter
         application.removeWindowslessAppWindow()
+        // the app may have timed out trying to subscribe to app notifications
+        // It may be responsive now since it has a window; we attempt again
+        application.observeEventsIfEligible()
         checkIfFocused(application, wid)
         Logger.debug("Adding window", cgWindowId ?? "nil", title ?? "nil", application.bundleIdentifier ?? "nil")
         updateDisplayNumber() // Update display number when window is created
+        Logger.debug(debugId)
         observeEvents()
     }
 
@@ -59,17 +64,17 @@ class Window {
         title = bestEffortTitle(nil)
         Window.globalCreationCounter += 1
         creationOrder = Window.globalCreationCounter
-        Logger.debug(title ?? "nil", application.bundleIdentifier ?? "nil")
+        Logger.debug(debugId)
     }
 
     deinit {
-        Logger.debug(title ?? "nil", application.bundleIdentifier ?? "nil")
+        Logger.debug(debugId)
     }
 
     /// some apps will not trigger AXApplicationActivated, where we usually update application.focusedWindow
     /// workaround: we check and possibly do it here
     func checkIfFocused(_ application: Application, _ wid: CGWindowID) {
-        AXUIElement.retryAxCallUntilTimeout {
+        AXUIElement.retryAxCallUntilTimeout(context: debugId, pid: application.pid, callType: .updateWindow) {
             let focusedWid = try application.axUiElement?.focusedWindow()?.cgWindowId()
             if wid == focusedWid {
                 application.focusedWindow = self
@@ -86,10 +91,15 @@ class Window {
     private func observeEvents() {
         AXObserverCreate(application.pid, axObserverCallback, &axObserver)
         guard let axObserver else { return }
-        for notification in Window.notifications {
-            AXUIElement.retryAxCallUntilTimeout { [weak self] in
-                guard let self else { return }
-                try self.axUiElement!.subscribeToNotification(axObserver, notification, nil)
+        AXUIElement.retryAxCallUntilTimeout(context: debugId, pid: application.pid, callType: .subscribeToWindowNotification) { [weak self] in
+            guard let self else { return }
+            if try self.axUiElement!.subscribeToNotification(axObserver, Window.notifications.first!) {
+                Logger.debug("Subscribed to window", self.debugId)
+                for notification in Window.notifications.dropFirst() {
+                    AXUIElement.retryAxCallUntilTimeout(context: self.debugId, pid: self.application.pid, callType: .subscribeToWindowNotification) { [weak self] in
+                        try self?.axUiElement!.subscribeToNotification(axObserver, notification)
+                    }
+                }
             }
         }
         CFRunLoopAddSource(BackgroundWork.accessibilityEventsThread.runLoop, AXObserverGetRunLoopSource(axObserver), .commonModes)
@@ -119,13 +129,13 @@ class Window {
             NSSound.beep()
             return
         }
-        BackgroundWork.accessibilityCommandsQueue.async { [weak self] in
+        BackgroundWork.accessibilityCommandsQueue.addOperation { [weak self] in
             guard let self else { return }
             if self.isFullscreen {
-                self.axUiElement!.setAttribute(kAXFullscreenAttribute, false)
+                try? self.axUiElement!.setAttribute(kAXFullscreenAttribute, false)
             }
             if let closeButton_ = try? self.axUiElement!.closeButton() {
-                closeButton_.performAction(kAXPressAction)
+                try? closeButton_.performAction(kAXPressAction)
             }
         }
     }
@@ -139,17 +149,17 @@ class Window {
             NSSound.beep()
             return
         }
-        BackgroundWork.accessibilityCommandsQueue.async { [weak self] in
+        BackgroundWork.accessibilityCommandsQueue.addOperation { [weak self] in
             guard let self else { return }
             if self.isFullscreen {
-                self.axUiElement!.setAttribute(kAXFullscreenAttribute, false)
+                try? self.axUiElement!.setAttribute(kAXFullscreenAttribute, false)
                 // minimizing is ignored if sent immediatly; we wait for the de-fullscreen animation to be over
-                BackgroundWork.accessibilityCommandsQueue.asyncAfter(deadline: .now() + .seconds(1)) { [weak self] in
+                BackgroundWork.accessibilityCommandsQueue.addOperationAfter(deadline: .now() + .seconds(1)) { [weak self] in
                     guard let self else { return }
-                    self.axUiElement!.setAttribute(kAXMinimizedAttribute, true)
+                    try? self.axUiElement!.setAttribute(kAXMinimizedAttribute, true)
                 }
             } else {
-                self.axUiElement!.setAttribute(kAXMinimizedAttribute, !self.isMinimized)
+                try? self.axUiElement!.setAttribute(kAXMinimizedAttribute, !self.isMinimized)
             }
         }
     }
@@ -159,9 +169,9 @@ class Window {
             NSSound.beep()
             return
         }
-        BackgroundWork.accessibilityCommandsQueue.async { [weak self] in
+        BackgroundWork.accessibilityCommandsQueue.addOperation { [weak self] in
             guard let self else { return }
-            self.axUiElement!.setAttribute(kAXFullscreenAttribute, !self.isFullscreen)
+            try? self.axUiElement!.setAttribute(kAXFullscreenAttribute, !self.isFullscreen)
         }
     }
 
@@ -184,13 +194,13 @@ class Window {
             // macOS bug: when switching to a System Preferences window in another space, it switches to that space,
             // but quickly switches back to another window in that space
             // You can reproduce this buggy behaviour by clicking on the dock icon, proving it's an OS bug
-            BackgroundWork.accessibilityCommandsQueue.async { [weak self] in
+            BackgroundWork.accessibilityCommandsQueue.addOperation { [weak self] in
                 guard let self else { return }
                 var psn = ProcessSerialNumber()
                 GetProcessForPID(self.application.pid, &psn)
                 _SLPSSetFrontProcessWithOptions(&psn, self.cgWindowId!, SLPSMode.userGenerated.rawValue)
                 self.makeKeyWindow(&psn)
-                self.axUiElement!.focusWindow()
+                try? self.axUiElement!.focusWindow()
                 DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(50)) {
                     Windows.previewFocusedWindowIfNeeded()
                 }

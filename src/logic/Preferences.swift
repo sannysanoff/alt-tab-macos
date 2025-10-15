@@ -24,7 +24,8 @@ class Preferences {
         "vimKeysEnabled": "false",
         "mouseHoverEnabled": "false",
         "mouseAction": MouseActionPreference.selectOnHover.indexAsString,
-        "cursorFollowFocusEnabled": "false",
+        // "cursorFollowFocusEnabled": "false",
+        "cursorFollowFocus": CursorFollowFocus.never.indexAsString,
         "showMinimizedWindows": ShowHowPreference.show.indexAsString,
         "showMinimizedWindows2": ShowHowPreference.show.indexAsString,
         "showMinimizedWindows3": ShowHowPreference.show.indexAsString,
@@ -60,7 +61,7 @@ class Preferences {
         "showTitles": ShowTitlesPreference.windowTitle.indexAsString,
         "appsToShow": AppsToShowPreference.all.indexAsString,
         "appsToShow2": AppsToShowPreference.active.indexAsString,
-        "appsToShow3": AppsToShowPreference.all.indexAsString,
+        "appsToShow3": AppsToShowPreference.nonActive.indexAsString,
         "appsToShow4": AppsToShowPreference.all.indexAsString,
         "spacesToShow": SpacesToShowPreference.all.indexAsString,
         "spacesToShow2": SpacesToShowPreference.all.indexAsString,
@@ -124,7 +125,8 @@ class Preferences {
             return CachedUserDefaults.bool("mouseHoverEnabled") ? .selectOnHover : .activateOnClick
         }
     }
-    static var cursorFollowFocusEnabled: Bool { CachedUserDefaults.bool("cursorFollowFocusEnabled") }
+    // static var cursorFollowFocusEnabled: Bool { CachedUserDefaults.bool("cursorFollowFocusEnabled") }
+    static var cursorFollowFocus: CursorFollowFocus { CachedUserDefaults.macroPref("cursorFollowFocus", CursorFollowFocus.allCases) }
     static var showTabsAsWindows: Bool { CachedUserDefaults.bool("showTabsAsWindows") }
     static var hideColoredCircles: Bool { CachedUserDefaults.bool("hideColoredCircles") }
     static var windowDisplayDelay: DispatchTimeInterval { DispatchTimeInterval.milliseconds(CachedUserDefaults.int("windowDisplayDelay")) }
